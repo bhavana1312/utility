@@ -1,0 +1,59 @@
+<div class="layout">
+  <main class="content">
+
+    <div class="dashboard-header">
+      <div>
+        <h2>Admin Dashboard</h2>
+        <p class="subtitle">Consumers, revenue & operational insights</p>
+      </div>
+      <span class="date-display">{{ today | date:'fullDate' }}</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi-card">
+        <span>Total Consumers</span>
+        <h3>{{ totalConsumers }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Active Connections</span>
+        <h3>{{ activeConnections }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Monthly Revenue</span>
+        <h3>₹ {{ monthlyRevenue }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Overdue Bills</span>
+        <h3>{{ overdueCount }}</h3>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div class="card wide">
+        <div class="card-header">Consumers Growth Trend</div>
+        <canvas id="consumerGrowthChart"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Revenue by Utility</div>
+        <canvas id="revenueUtilityChart"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Top 5 High-Value Consumers</div>
+        <canvas id="topConsumersChart"></canvas>
+      </div>
+
+      <div class="card wide">
+        <div class="card-header">Average Bill Value Trend</div>
+        <canvas id="avgBillChart"></canvas>
+      </div>
+
+    </div>
+
+  </main>
+</div>

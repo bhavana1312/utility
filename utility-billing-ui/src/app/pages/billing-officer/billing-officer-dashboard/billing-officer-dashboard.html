@@ -1,0 +1,60 @@
+<div class="layout">
+  <main class="content">
+
+    <div class="dashboard-header">
+      <div>
+        <h2>Billing Officer Dashboard</h2>
+        <p class="subtitle">Billing activity & consumption insights</p>
+      </div>
+      <span class="date-display">{{ today | date:'fullDate' }}</span>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpis">
+      <div class="kpi-card">
+        <span>Meters Assigned</span>
+        <h3>{{ metersAssigned }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Readings Pending</span>
+        <h3>{{ readingsPending }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Bills Generated Today</span>
+        <h3>{{ billsToday }}</h3>
+      </div>
+
+      <div class="kpi-card">
+        <span>Avg Units / Bill</span>
+        <h3>{{ avgUnitsPerBill }}</h3>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div class="card ">
+        <div class="card-header">Tariff Slab Usage</div>
+        <canvas id="slabChart"></canvas>
+      </div>
+
+      <div class="card wide">
+        <div class="card-header">Consumption Trend</div>
+        <canvas id="consumptionChart"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-header">Bills Generated Per Day</div>
+        <canvas id="billsPerDayChart"></canvas>
+      </div>
+
+      <div class="card wide">
+        <div class="card-header">Average Units Per Day</div>
+        <canvas id="avgUnitsChart"></canvas>
+      </div>
+
+    </div>
+
+  </main>
+</div>

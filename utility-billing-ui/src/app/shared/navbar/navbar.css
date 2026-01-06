@@ -1,0 +1,138 @@
+:host {
+  --primary: #002050;
+  --secondary: #605e5c;
+  --accent: #0078d4;
+  --bg-card: #ffffff;
+  --border: #edebe9;
+  --shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-card);
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--border);
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  letter-spacing: -0.5px;
+}
+
+.logo::after {
+  content: '.';
+  color: var(--accent);
+  margin-left: 2px;
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: var(--secondary);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 4px 8px;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+a:hover {
+  color: var(--primary);
+  background: #f3f2f1;
+}
+
+.active-link {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent !important;
+}
+
+button {
+  background: var(--accent);
+  color: #ffffff;
+  padding: 8px 20px;
+  border-radius: 2px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #005a9e;
+  box-shadow: none;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.right a[routerLink='/login'] {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 7px 18px;
+  border-radius: 2px;
+  background: transparent;
+  font-weight: 600;
+  height: auto;
+}
+
+.right a[routerLink='/login']:hover {
+  background: #eff6fc;
+  color: #005a9e;
+}
+
+.right a[routerLink='/login'].active-link {
+  border-bottom: 1px solid var(--accent);
+  background: #eff6fc !important;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .left a:not(.logo) {
+    display: none;
+  }
+
+  .right {
+    gap: 12px;
+  }
+}

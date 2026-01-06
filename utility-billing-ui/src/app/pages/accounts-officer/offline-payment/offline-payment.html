@@ -1,0 +1,119 @@
+<div class="layout">
+  <main class="content">
+
+    <div class="header">
+      <h2>Offline Payments</h2>
+
+      <div class="controls">
+        <input type="text" placeholder="Search by name" [(ngModel)]="search" (input)="applyFilters()" />
+
+        <select [(ngModel)]="statusFilter" (change)="applyFilters()">
+          <option value="">All</option>
+          <option value="DUE">Due</option>
+          <option value="OVERDUE">Overdue</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredBills.length === 0">
+      <div class="empty-icon">📄</div>
+      <h3>No bills found</h3>
+      <p>No bills available for the selected utility.</p>
+    </div>
+
+    <div class="table-wrapper desktop" *ngIf="filteredBills.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Consumer</th>
+            <th>Utility</th>
+            <th>Plan</th>
+            <th>Units</th>
+            <th>Total (₹)</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let b of pagedBills">
+            <td>{{b.billId}}</td>
+            <td>
+              <strong>{{b.consumerName}}</strong>
+              <div class="email">{{b.email}}</div>
+            </td>
+            <td>{{b.utilityType}}</td>
+            <td>{{b.tariffPlan}}</td>
+            <td>{{b.unitsConsumed}}</td>
+            <td>₹ {{b.totalAmount}}</td>
+            <td>
+              <span class="badge" [ngClass]="b.status.toLowerCase()">
+                {{b.status}}
+              </span>
+            </td>
+            <td>
+              <button class="pay-btn" (click)="selectBill(b)">Pay</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards mobile" *ngIf="filteredBills.length > 0">
+      <div class="bill-card" *ngFor="let b of pagedBills">
+        <div class="top">
+          <strong>{{b.consumerName}}</strong>
+          <span class="badge" [ngClass]="b.status.toLowerCase()">{{b.status}}</span>
+        </div>
+
+        <div class="meta">
+          <span>{{b.email}}</span>
+          <span>₹ {{b.totalAmount}}</span>
+        </div>
+
+        <div class="details">
+          <div>{{b.utilityType}}</div>
+          <div>{{b.tariffPlan}}</div>
+          <div>{{b.unitsConsumed}} units</div>
+        </div>
+
+        <button class="pay-btn full" (click)="selectBill(b)">Complete Payment</button>
+      </div>
+    </div>
+
+    <div class="payment-panel-overlay" *ngIf="selectedBill" (click)="selectedBill = null"></div>
+    <div class="payment-panel" *ngIf="selectedBill">
+      <div class="panel-header">
+        <h3>Confirm Payment</h3>
+        <button class="close-btn" (click)="selectedBill = null">&times;</button>
+      </div>
+
+      <div class="summary">
+        <div>{{selectedBill.consumerName}}</div>
+        <div>₹ {{selectedBill.totalAmount}}</div>
+      </div>
+
+      <label>Payment Mode</label>
+      <select [(ngModel)]="paymentMode">
+        <option value="CASH">Cash</option>
+        <option value="CHEQUE">Cheque</option>
+      </select>
+
+      <button class="confirm-btn" (click)="completePayment()" [disabled]="loading">
+        {{loading?'Processing...':'Confirm Payment'}}
+      </button>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1 && filteredBills.length > 0">
+      <button (click)="prevPage()" [disabled]="page === 0">‹</button>
+
+      <button *ngFor="let p of pages()" (click)="goToPage(p)" [class.active]="p === page">
+        {{ p + 1 }}
+      </button>
+
+      <button (click)="nextPage()" [disabled]="page + 1 >= totalPages">›</button>
+    </div>
+
+  </main>
+</div>

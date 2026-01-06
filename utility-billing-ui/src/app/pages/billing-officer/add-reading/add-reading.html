@@ -1,0 +1,99 @@
+<div class="layout">
+  <main class="content">
+    <div class="header">
+      <h2>Add Meter Reading</h2>
+
+      <div class="controls">
+        <input type="text" placeholder="Search by name" [(ngModel)]="search" (input)="applyFilters()" />
+
+        <select [(ngModel)]="utilityFilter" (change)="applyFilters()">
+          <option value="">All Utilities</option>
+          <option value="ELECTRICITY">Electricity</option>
+          <option value="WATER">Water</option>
+          <option value="GAS">Gas</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredMeters.length === 0">
+      <div class="empty-icon">📊</div>
+      <h3>No meters found</h3>
+      <p>No meters available for the selected criteria.</p>
+    </div>
+
+    <div class="table-wrapper desktop" *ngIf="filteredMeters.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Meter</th>
+            <th>Utility</th>
+            <th>Plan</th>
+            <th>Consumer</th>
+            <th>Email</th>
+            <th>Last Reading</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let m of filteredMeters" [class.active]="selectedMeter?.meterNumber === m.meterNumber">
+            <td>{{ m.meterNumber }}</td>
+            <td>{{ m.utilityType }}</td>
+            <td>{{ m.tariffPlan }}</td>
+            <td><strong>{{ m.consumerName }}</strong></td>
+            <td class="email">{{ m.email }}</td>
+            <td>{{ m.lastReading }}</td>
+            <td>
+              <button class="pay-btn" (click)="selectMeter(m)">Add</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards mobile" *ngIf="filteredMeters.length > 0">
+      <div class="bill-card" *ngFor="let m of filteredMeters" (click)="selectMeter(m)"
+        [class.active]="selectedMeter?.meterNumber === m.meterNumber">
+        <div class="top">
+          <strong>{{ m.consumerName }}</strong>
+          <span class="badge">{{ m.utilityType }}</span>
+        </div>
+        <div class="meta">
+          <span>{{ m.email }}</span>
+          <span>Last: {{ m.lastReading }}</span>
+        </div>
+        <div class="details">
+          <div>{{ m.meterNumber }}</div>
+          <div>{{ m.tariffPlan }}</div>
+        </div>
+        <button class="pay-btn full">Add Reading</button>
+      </div>
+    </div>
+
+    <div class="payment-panel-overlay" *ngIf="selectedMeter" (click)="closePanel()"></div>
+    <div class="payment-panel" *ngIf="selectedMeter">
+      <div class="panel-header">
+        <h3>Add Reading</h3>
+        <button class="close-btn" (click)="closePanel()">&times;</button>
+      </div>
+
+      <div class="summary">
+        <div>{{ selectedMeter.consumerName }}</div>
+        <div>Meter: {{ selectedMeter.meterNumber }}</div>
+      </div>
+
+      <div class="info-group">
+        <p><strong>Utility:</strong> {{ selectedMeter.utilityType }}</p>
+        <p><strong>Tariff Plan:</strong> {{ selectedMeter.tariffPlan }}</p>
+        <p><strong>Previous Reading:</strong> {{ selectedMeter.lastReading }}</p>
+      </div>
+
+      <label>Current Reading</label>
+      <input type="number" placeholder="Enter current reading" [(ngModel)]="readingValue" />
+
+      <button class="confirm-btn" (click)="submitReading()" [disabled]="loading">
+        {{ loading ? 'Submitting...' : 'Submit Reading & Generate Bill' }}
+      </button>
+    </div>
+  </main>
+</div>

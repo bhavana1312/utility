@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lato:wght@400;500;600;700&display=swap');
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  color: #020617;
+}
+
+/* .container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+} */
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+input,
+select,
+textarea,
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  font-family: 'Lato', sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+button {
+  background: #0f172a;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+}
+
+button:hover {
+  background: #020617;
+}
+
+button:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  font-family: 'Lato', sans-serif;
+}
+.toast-container {
+  padding: 16px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  position: relative;
+  border-radius: 4px !important;
+  padding: 12px 16px 12px 48px !important;
+  box-shadow: 0 6.4px 14.4px 0 rgba(0, 0, 0, 0.132) !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid #edebe9 !important;
+  background: #ffffff !important;
+  animation: toastSlideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) both;
+  max-width: 350px;
+}
+
+@media (max-width: 640px) {
+  .toast {
+    max-width: calc(100vw - 32px);
+    margin: 0 auto 10px;
+  }
+}
+
+.toast-title {
+  font-weight: 700;
+  margin-bottom: 2px;
+  color: #ffffff; /* Primary Navy */
+}
+
+.toast-message {
+  color: #ffffff; /* Secondary Grey */
+}
+
+.toast-progress {
+  height: 3px !important;
+  background-color: #0078d4 !important; /* Accent Blue */
+  opacity: 0.4;
+}
+
+/* --- Theme Variants --- */
+
+.toast-success {
+  border-left: 4px solid #107c10 !important; /* Success Green */
+}
+
+.toast-error {
+  border-left: 4px solid #a4262c !important; /* Error Red */
+}
+
+.toast-info {
+  border-left: 4px solid #0078d4 !important; /* Accent Blue */
+}
+
+.toast-warning {
+  border-left: 4px solid #ffb900 !important; /* Warning Yellow */
+}
+
+/* --- Icon Container --- */
+.toast::before {
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  background: #f3f2f1; /* App BG Grey */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  content: '';
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

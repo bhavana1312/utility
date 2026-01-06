@@ -1,0 +1,168 @@
+:host {
+  --primary: #002050;
+  --secondary: #605e5c;
+  --accent: #0078d4;
+  --success: #107c10;
+  --success-bg: #dff6dd;
+  --inactive: #a19f9d;
+  --inactive-bg: #f3f2f1;
+  --bg-app: #f3f2f1;
+  --bg-card: #ffffff;
+  --border: #edebe9;
+  --shadow: 0 1.6px 3.6px 0 rgba(0, 0, 0, 0.132), 0 0.3px 0.9px 0 rgba(0, 0, 0, 0.108);
+}
+
+.layout {
+  background-color: var(--bg-app);
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.controls input,
+.controls select {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--bg-card);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.controls input:focus {
+  border-color: var(--accent);
+}
+
+.connections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.connection-card {
+  background: var(--bg-card);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-top: 4px solid var(--accent);
+  transition: transform 0.2s;
+}
+
+.connection-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.utility-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.utility-icon {
+  font-size: 20px;
+}
+
+.card-header h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--primary);
+  text-transform: capitalize;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  background: var(--inactive-bg);
+  color: var(--inactive);
+}
+
+.status-badge.active {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.info-row span {
+  color: var(--secondary);
+}
+
+.info-row strong {
+  color: var(--primary);
+}
+
+.highlight {
+  color: var(--accent) !important;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .controls {
+    width: 100%;
+  }
+  .controls input {
+    flex: 1;
+  }
+}
